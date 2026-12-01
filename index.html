@@ -1,19 +1,19 @@
 <!doctype html>
-<html lang="zh-CN" class="library-mode">
+<html lang="zh-CN" class="library-mode library-hero">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline' blob:; img-src 'self' blob: data:; font-src 'self' blob: data:; media-src 'self' blob: data:; connect-src https: http:; object-src 'none'; base-uri 'none'" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjgwMCIgdmlld0JveD0iMCAwIDgwMCA4MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iODAwIiByeD0iMTQ0IiBmaWxsPSIjMjAyMTI0Ii8+CjxwYXRoIGQ9Ik0xMTEuMTExIDU0Mi44NDVDMTExLjExMSA1NjYuNDE5IDEyMC40NzYgNTg5LjAyOSAxMzcuMTQ2IDYwNS42OThDMTUzLjgxNiA2MjIuMzY4IDE3Ni40MjUgNjMxLjczMyAyMDAgNjMxLjczM0gzNzkuMzc4VjMxMS4xMTFDMzc5LjM3OCAyNzUuNzQ5IDM2NS4zMyAyNDEuODM1IDM0MC4zMjUgMjE2LjgzQzMxNS4zMiAxOTEuODI1IDI4MS40MDcgMTc3Ljc3OCAyNDYuMDQ0IDE3Ny43NzhIMjAwQzE3Ni40MjUgMTc3Ljc3OCAxNTMuODE2IDE4Ny4xNDMgMTM3LjE0NiAyMDMuODEzQzEyMC40NzYgMjIwLjQ4MyAxMTEuMTExIDI0My4wOTIgMTExLjExMSAyNjYuNjY3VjU0Mi44NDVaTTQyMC42MjIgNjMxLjczM0g2MDBDNjIzLjU3NSA2MzEuNzMzIDY0Ni4xODQgNjIyLjM2OCA2NjIuODU0IDYwNS42OThDNjc5LjUyNCA1ODkuMDI5IDY4OC44ODkgNTY2LjQxOSA2ODguODg5IDU0Mi44NDVWMjY2LjY2N0M2ODguODg5IDI0My4wOTIgNjc5LjUyNCAyMjAuNDgzIDY2Mi44NTQgMjAzLjgxM0M2NDYuMTg0IDE4Ny4xNDMgNjIzLjU3NSAxNzcuNzc4IDYwMCAxNzcuNzc4SDU1My45NTZDNTE4LjU5MyAxNzcuNzc4IDQ4NC42NzkgMTkxLjgyNSA0NTkuNjc1IDIxNi44M0M0MzQuNjcgMjQxLjgzNSA0MjAuNjIyIDI3NS43NDkgNDIwLjYyMiAzMTEuMTExVjYzMS43MzNaIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4K" />
     <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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" />
     <link id="readerManifest" rel="manifest" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="阅读器" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="theme-color" content="#202124" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#141922" />
     <title>本地阅读器</title>
-    <meta name="reader-version" content="5.3.0-optimized.4" />
+    <meta name="reader-version" content="5.3.0-optimized.4-ui.1" />
     <style>
 /* Hallmark v2 · app refinement; Impeccable · Operate/Read. Preserve content and data wiring. */
 :root{--font-ui:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans","Helvetica Neue",Arial,sans-serif;--tone-1:#f7f8fc;--tone-2:#141922;--tone-3:rgb(12 16 24/.18);--tone-4:rgb(10 14 21/.68);--tone-5:rgb(9 12 18/.93);--tone-6:rgba(7,10,16,.56);--tone-7:rgba(7,10,16,.08);--tone-8:rgba(7,10,16,.5);--tone-9:rgba(255,255,255,.15);--tone-10:rgba(240,243,251,.7);--tone-11:rgba(8,12,19,.2);--tone-12:rgba(0,0,0,.5);--tone-13:#fff;--tone-14:#1b2030;--tone-15:rgba(0,0,0,.32);--tone-16:rgba(255,255,255,.1);--tone-17:rgba(255,255,255,.21);--tone-18:rgba(255,255,255,.07);--tone-19:rgba(0,0,0,.48);--tone-20:rgba(255,255,255,.25);--tone-21:#6876d8;--tone-22:#26345d;--tone-23:#101522;--tone-24:rgba(245,247,252,.76);--tone-25:rgba(255,255,255,.78);--tone-26:rgba(255,255,255,.14);--tone-27:rgba(255,255,255,.16);--tone-28:rgba(235,239,249,.64);--tone-29:#f8f9fc;--tone-30:rgba(0,0,0,.42);--tone-31:rgba(235,239,249,.66);--tone-32:rgba(255,255,255,.84);--tone-33:rgba(235,239,249,.72);--tone-34:rgba(255,255,255,.35);--tone-35:rgba(255,255,255,.8);--tone-36:rgba(255,255,255,.86);--tone-37:rgba(239,242,249,.8);--tone-38:rgba(222,235,255,.16);--tone-39:rgba(54,64,81,.38);--tone-40:rgba(17,24,36,.38);--tone-41:rgba(0,0,0,.24);--tone-42:rgba(255,255,255,.11);--tone-43:rgba(49,59,75,.94);--tone-44:rgba(25,32,45,.94);--tone-45:rgba(240,246,255,.9);--tone-46:rgba(249,250,253,.84);--tone-47:rgba(0,0,0,.22);--tone-48:rgba(255,255,255,.13);--tone-49:rgba(0,0,0,.08);--tone-50:rgba(255,255,255,.08);--tone-51:rgba(255,255,255,.055);--tone-52:rgba(255,255,255,.105);--tone-53:rgba(255,255,255,.045);--tone-54:rgba(0,0,0,.1);--tone-55:rgba(0,0,0,.09);--tone-56:#525252;--tone-57:#262626;--tone-58:rgba(0,0,0,0.6);--tone-59:rgba(0,0,0,0.8);--tone-60:rgba(0,0,0,0.4);--tone-61:rgba(0,0,0,.06);--tone-62:#ffffff;--tone-63:#e5e5e5;--tone-64:#f0f0f0;--tone-65:#d0d0d0;--tone-66:#1a1a1a;--tone-67:#fef08a;--tone-68:#86efac;--tone-69:#7dd3fc;--tone-70:#f9a8d4;--tone-71:rgba(255,255,255,.18);--tone-72:rgba(255,255,255,.75);--tone-73:rgba(255,255,255,.28);--tone-74:#dc2626;--tone-75:rgba(0,0,0,0.9);--tone-76:#333;--bg:#ffffff;--surface:#fafafa;--paper:#ffffff;--ink:#1a1a1a;--muted:#737373;--line:#e5e5e5;--accent:#1a1a1a;--accent-hover:#404040;--shadow:0 1px 3px rgba(0,0,0,0.08);--shadow-md:0 4px 12px rgba(0,0,0,0.1);--shadow-lg:0 8px 24px rgba(0,0,0,0.12)}
@@ -21,7 +21,7 @@ html[data-theme=eink]{--bg:#e8e8e8;--surface:#f0f0f0;--paper:#f5f5f5;--ink:#0000
 html[data-theme=dark]{--bg:#0a0a0a;--surface:#171717;--paper:#1a1a1a;--ink:#e5e5e5;--muted:#a3a3a3;--line:#262626;--accent:#ffffff;--accent-hover:#d4d4d4;--shadow:0 1px 3px rgba(0,0,0,0.3);--shadow-md:0 4px 12px rgba(0,0,0,0.4);--shadow-lg:0 8px 24px rgba(0,0,0,0.5)}
 *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 *::-webkit-scrollbar{width:5px;height:5px}*::-webkit-scrollbar-thumb{background:var(--line);border-radius:9px}
-html,body{margin:0;padding:0;height:100%;overflow-x:clip;overflow-y:hidden;background:var(--bg);color:var(--ink);font-family:var(--font-ui);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+html,body{margin:0;padding:0;height:100%;overflow-x:clip;overflow-y:hidden;background:var(--viewport-bg,var(--paper));color:var(--ink);font-family:var(--font-ui);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 button,input,select,textarea{font:inherit;color:inherit;background:transparent;border:0;padding:0;margin:0}
 button{cursor:pointer;user-select:none;line-height:1.4;vertical-align:middle}
 input:not([type=range]):not([type=checkbox]):not([type=file]),textarea{min-width:0;line-height:24px;appearance:none;-webkit-appearance:none}input::placeholder,textarea::placeholder{opacity:1}input[type=search]::-webkit-search-decoration{appearance:none}input[type=search]::-webkit-search-cancel-button{cursor:pointer;filter:grayscale(1);opacity:.6}
@@ -144,7 +144,7 @@ html.library-mode .drop-zone{width:min(1200px,calc(100% - 48px))}
 .delete-book{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:var(--tone-58);color:var(--tone-13);display:flex;align-items:center;justify-content:center;z-index:2;opacity:0;transition:background .15s,color .15s,border-color .15s,opacity .15s}
 .book-card:hover .delete-book,.delete-book:focus-visible{opacity:1}
 .delete-book:hover{background:var(--tone-59)}
-.reader-view{height:100%;position:relative;background:var(--bg);box-sizing:border-box;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.reader-view{height:100%;position:relative;background:var(--paper);box-sizing:border-box;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .reading-stage{height:100%;position:relative;overflow:hidden;padding:0}
 .reader-paper{height:100%;width:100%;background:var(--paper);position:relative;overflow:hidden}
 .reader-menu-button{position:absolute;top:16px;left:16px;z-index:52;width:40px;height:40px;border:1px solid var(--line);border-radius:8px;background:color-mix(in srgb,var(--surface) 92%,transparent);color:var(--muted);display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s,border-color .15s,opacity .15s}
@@ -409,6 +409,16 @@ html[data-theme=dark] .ai-panel,html[data-theme=dark] .ai-settings{color-scheme:
 @media (prefers-reduced-motion:reduce){.ai-panel,.reader-view.ai-open .reading-stage{transition:none}
 #aiFetchModels.loading svg{animation:none}
 }
+/* Safari / Home Screen: paint the viewport and reading paper with the same color. */
+html{height:100%;height:100dvh;--viewport-bg:var(--paper);color-scheme:light}
+html[data-theme=dark]{color-scheme:dark}
+html.library-mode{--viewport-bg:var(--bg)}
+html.library-mode.library-hero{--viewport-bg:var(--tone-2);color-scheme:dark}
+.bookcase{background:var(--bg);padding-top:calc(32px + env(safe-area-inset-top,0px));padding-bottom:calc(64px + env(safe-area-inset-bottom,0px));padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.reading-hero{padding-top:calc(max(24px,4vh) + env(safe-area-inset-top,0px));padding-left:calc(24px + env(safe-area-inset-left,0px));padding-right:calc(24px + env(safe-area-inset-right,0px))}
+.reading-hero-count{top:calc(max(22px,4vh) + env(safe-area-inset-top,0px));right:calc(clamp(20px,4vw,52px) + env(safe-area-inset-right,0px))}
+@media(max-width:640px){.bookcase{padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}.reading-hero{padding-top:calc(20px + env(safe-area-inset-top,0px));padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}.reading-hero-count{top:calc(18px + env(safe-area-inset-top,0px));right:calc(16px + env(safe-area-inset-right,0px))}}
+@media(max-height:560px){.reading-hero{padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:max(16px,env(safe-area-inset-bottom,0px));padding-left:calc(20px + env(safe-area-inset-left,0px));padding-right:calc(20px + env(safe-area-inset-right,0px))}.reading-hero-count{top:calc(12px + env(safe-area-inset-top,0px));right:calc(16px + env(safe-area-inset-right,0px))}}
 </style>
   </head>
   <body>
@@ -847,7 +857,7 @@ html[data-theme=dark] .ai-panel,html[data-theme=dark] .ai-settings{color-scheme:
 
     <script>
 const appURL = location.href.split(/[?#]/)[0]
-const appManifest = {name:'本地阅读器',short_name:'阅读器',id:appURL,start_url:appURL,display:'standalone',background_color:'#ffffff',theme_color:'#202124',icons:[
+const appManifest = {name:'本地阅读器',short_name:'阅读器',id:appURL,start_url:appURL,display:'standalone',background_color:'#141922',theme_color:'#141922',icons:[
   {src:document.querySelector('link[rel="icon"]').href,sizes:'any',type:'image/svg+xml',purpose:'any'},
   {src:document.querySelector('link[rel="apple-touch-icon"]').href,sizes:'180x180',type:'image/png',purpose:'any'}
 ]}
@@ -2105,6 +2115,7 @@ function showLibraryPage(page,animate=true) {
   const view=$('#libraryView'),pages=$('.library-pages'),hero=$('#readingHero'),books=$('#bookcase');
   if(!animate)pages.style.transition='none';
   view.classList.toggle('show-books',page==='books');
+  syncBrowserTheme();
   hero.inert=page==='books';books.inert=page!=='books';
   if(!animate){pages.offsetHeight;pages.style.transition='';}
 }
@@ -2544,6 +2555,7 @@ async function openBook(id) {
     document.documentElement.classList.add('library-mode')
     $('#readerView').classList.add('hidden')
     $('#libraryView').classList.remove('hidden')
+    syncBrowserTheme()
     toast(`图书打开失败：${error.message}`, 5000)
   }
 }
@@ -3101,6 +3113,7 @@ async function home() {
   $('#readerFrame').replaceWith(emptyFrame)
   document.documentElement.classList.add('library-mode')
   document.documentElement.dataset.theme = normalizeSettings(legacySettings()).theme
+  syncBrowserTheme()
   $('#readerView').classList.add('hidden')
   $('#libraryView').classList.remove('hidden')
   await loadLibrary()
@@ -4100,8 +4113,24 @@ async function setSelectionColor(color) {
 function getHighlightColorValue(color) {
   return ({ yellow:'#fef08a', green:'#86efac', blue:'#7dd3fc', pink:'#f9a8d4' })[color] || '#fef08a'
 }
+function syncBrowserTheme() {
+  const root = document.documentElement
+  const hero = root.classList.contains('library-mode') && !$('#libraryView').classList.contains('show-books')
+  root.classList.toggle('library-hero', hero)
+  const color = getComputedStyle(root).getPropertyValue('--viewport-bg').trim() || '#ffffff'
+  const scheme = hero || root.dataset.theme === 'dark' ? 'dark' : 'light'
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', color)
+  document.querySelector('meta[name="color-scheme"]').setAttribute('content', scheme)
+  if (appManifest.theme_color !== color || appManifest.background_color !== color) {
+    appManifest.theme_color = color
+    appManifest.background_color = color
+    $('#readerManifest').href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(appManifest))
+  }
+}
+window.addEventListener('pageshow', syncBrowserTheme)
 function applyBookTheme() {
   document.documentElement.dataset.theme = getSettings().theme
+  syncBrowserTheme()
 }
 async function setTheme(theme) {
   if (!['light', 'eink', 'dark'].includes(theme)) return
@@ -4114,6 +4143,7 @@ async function setTheme(theme) {
   if (reader) applyReaderAppearance({ locator })
 }
 function syncThemeUI() {
+  syncBrowserTheme()
   $$('[data-theme-value]').forEach(b => 
     b.classList.toggle(
       'active',
