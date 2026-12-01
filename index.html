@@ -13,7 +13,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="theme-color" content="#141922" />
     <title>本地阅读器</title>
-    <meta name="reader-version" content="5.3.0-optimized.4-ui.3" />
+    <meta name="reader-version" content="5.3.0-optimized.4-ui.4" />
     <style>
 /* Hallmark v2 · app refinement; Impeccable · Operate/Read. Preserve content and data wiring. */
 :root{--font-ui:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans","Helvetica Neue",Arial,sans-serif;--tone-1:#f7f8fc;--tone-2:#141922;--tone-3:rgb(12 16 24/.18);--tone-4:rgb(10 14 21/.68);--tone-5:rgb(9 12 18/.93);--tone-6:rgba(7,10,16,.56);--tone-7:rgba(7,10,16,.08);--tone-8:rgba(7,10,16,.5);--tone-9:rgba(255,255,255,.15);--tone-10:rgba(240,243,251,.7);--tone-11:rgba(8,12,19,.2);--tone-12:rgba(0,0,0,.5);--tone-13:#fff;--tone-14:#1b2030;--tone-15:rgba(0,0,0,.32);--tone-16:rgba(255,255,255,.1);--tone-17:rgba(255,255,255,.21);--tone-18:rgba(255,255,255,.07);--tone-19:rgba(0,0,0,.48);--tone-20:rgba(255,255,255,.25);--tone-21:#6876d8;--tone-22:#26345d;--tone-23:#101522;--tone-24:rgba(245,247,252,.76);--tone-25:rgba(255,255,255,.78);--tone-26:rgba(255,255,255,.14);--tone-27:rgba(255,255,255,.16);--tone-28:rgba(235,239,249,.64);--tone-29:#f8f9fc;--tone-30:rgba(0,0,0,.42);--tone-31:rgba(235,239,249,.66);--tone-32:rgba(255,255,255,.84);--tone-33:rgba(235,239,249,.72);--tone-34:rgba(255,255,255,.35);--tone-35:rgba(255,255,255,.8);--tone-36:rgba(255,255,255,.86);--tone-37:rgba(239,242,249,.8);--tone-38:rgba(222,235,255,.16);--tone-39:rgba(54,64,81,.38);--tone-40:rgba(17,24,36,.38);--tone-41:rgba(0,0,0,.24);--tone-42:rgba(255,255,255,.11);--tone-43:rgba(49,59,75,.94);--tone-44:rgba(25,32,45,.94);--tone-45:rgba(240,246,255,.9);--tone-46:rgba(249,250,253,.84);--tone-47:rgba(0,0,0,.22);--tone-48:rgba(255,255,255,.13);--tone-49:rgba(0,0,0,.08);--tone-50:rgba(255,255,255,.08);--tone-51:rgba(255,255,255,.055);--tone-52:rgba(255,255,255,.105);--tone-53:rgba(255,255,255,.045);--tone-54:rgba(0,0,0,.1);--tone-55:rgba(0,0,0,.09);--tone-56:#525252;--tone-57:#262626;--tone-58:rgba(0,0,0,0.6);--tone-59:rgba(0,0,0,0.8);--tone-60:rgba(0,0,0,0.4);--tone-61:rgba(0,0,0,.06);--tone-62:#ffffff;--tone-63:#e5e5e5;--tone-64:#f0f0f0;--tone-65:#d0d0d0;--tone-66:#1a1a1a;--tone-67:#fef08a;--tone-68:#86efac;--tone-69:#7dd3fc;--tone-70:#f9a8d4;--tone-71:rgba(255,255,255,.18);--tone-72:rgba(255,255,255,.75);--tone-73:rgba(255,255,255,.28);--tone-74:#dc2626;--tone-75:rgba(0,0,0,0.9);--tone-76:#333;--bg:#ffffff;--surface:#fafafa;--paper:#ffffff;--ink:#1a1a1a;--muted:#737373;--line:#e5e5e5;--accent:#1a1a1a;--accent-hover:#404040;--shadow:0 1px 3px rgba(0,0,0,0.08);--shadow-md:0 4px 12px rgba(0,0,0,0.1);--shadow-lg:0 8px 24px rgba(0,0,0,0.12)}
@@ -423,8 +423,42 @@ html.library-mode.library-hero{--viewport-bg:var(--tone-2);color-scheme:dark}
 <script>
 (() => {
   const root = document.documentElement
+  const viewportMeta = document.querySelector('meta[name="viewport"]')
+  const originalViewport = viewportMeta.content
+  const displayMode = window.matchMedia('(display-mode: standalone)')
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
   let pendingFrame = 0
+  let requestedHeight = 0
+  let settleTimers = []
+  function screenHeightForWindow() {
+    const shortSide = Math.min(screen.width, screen.height)
+    const longSide = Math.max(screen.width, screen.height)
+    if (shortSide > 0 && Math.abs(window.innerWidth - shortSide) <= 4) return longSide
+    if (longSide > 0 && Math.abs(window.innerWidth - longSide) <= 4) return shortSide
+    return 0
+  }
+  function repairStandaloneViewport() {
+    const standalone = navigator.standalone === true || displayMode.matches
+    if (!isIOS || !standalone) return
+    const scale = window.visualViewport?.scale || 1
+    if (Math.abs(scale - 1) > 0.01) return
+    const focused = document.activeElement
+    if (focused?.matches('input,textarea,[contenteditable="true"]')) return
+    const fullHeight = screenHeightForWindow()
+    if (!fullHeight) return
+    const gap = fullHeight - window.innerHeight
+    // Correct only an inset-sized shortfall, or an earlier correction after
+    // rotation. Numeric height handles both orientations of device-height.
+    const rotated = requestedHeight > 0 && fullHeight !== requestedHeight
+    if (!rotated && (gap <= 1 || gap > 160)) return
+    if (requestedHeight === fullHeight) return
+    requestedHeight = fullHeight
+    viewportMeta.content = originalViewport + ',height=' + fullHeight
+    root.dataset.viewportRepair = String(fullHeight)
+  }
   function syncAppHeight() {
+    repairStandaloneViewport()
     const height = window.innerHeight
     if (height > 0) root.style.setProperty('--app-height', height + 'px')
   }
@@ -438,12 +472,15 @@ html.library-mode.library-hero{--viewport-bg:var(--tone-2);color-scheme:dark}
   function restoreAppHeight() {
     syncAppHeight()
     queueAppHeight()
+    settleTimers.forEach(clearTimeout)
+    settleTimers = [100, 350, 1000].map(delay => setTimeout(syncAppHeight, delay))
   }
-  syncAppHeight()
+  restoreAppHeight()
   window.addEventListener('resize', queueAppHeight)
-  window.addEventListener('orientationchange', queueAppHeight)
+  window.addEventListener('orientationchange', restoreAppHeight)
   window.addEventListener('pageshow', restoreAppHeight)
   window.visualViewport?.addEventListener('resize', queueAppHeight)
+  document.addEventListener('focusout', restoreAppHeight)
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) restoreAppHeight()
   })
@@ -495,7 +532,7 @@ html.library-mode.library-hero{--viewport-bg:var(--tone-2);color-scheme:dark}
         <div class="library-toolbar">
           <div class="library-section-title">
             <button id="libraryHeroBtn" class="library-return" type="button" aria-label="返回封面首页"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 14 5-5 5 5"/></svg></button><h2>全部图书</h2>
-            <span id="libraryCount">0 本书</span><button id="libraryAISettings" class="ai-small-button ai-library-entry" type="button">AI 设置</button>
+            <span id="libraryCount">0 本书</span><button id="displayCheckButton" class="ai-small-button" type="button">显示检查</button><button id="libraryAISettings" class="ai-small-button ai-library-entry" type="button">AI 设置</button>
           </div>
           <div class="library-controls">
             <div class="search-field">
@@ -659,6 +696,7 @@ html.library-mode.library-hero{--viewport-bg:var(--tone-2);color-scheme:dark}
               <label for="imageWidth">图片</label>
               <input id="imageWidth" type="range" min="40" max="100" step="10" value="100" /><output id="imageWidthValue" class="range-value" for="imageWidth"></output>
             </div>
+            <div class="setting-row"><span>屏幕适配</span><button id="readerDisplayCheckButton" class="ai-small-button" type="button">显示检查</button></div>
             <h3 class="settings-group-title">AI 辅助阅读</h3>
             <div class="setting-row"><span>接口与模型</span><button id="readerAISettings" class="ai-small-button" type="button">AI 设置</button></div>
           </div>
@@ -874,6 +912,56 @@ html.library-mode.library-hero{--viewport-bg:var(--tone-2);color-scheme:dark}
     <p class="ai-config-status">加载成功后自动保存；测试模型会发送一条简短请求。</p><div class="ai-settings-footer"><div id="aiSettingsStatus" class="ai-config-status" role="status" aria-live="polite"></div><button id="aiTestModel" class="ai-small-button" type="button">测试模型</button><button id="aiSettingsDone" class="ai-send" type="button">完成</button></div>
   </div>
 </dialog>
+
+<dialog id="displayCheckDialog" aria-labelledby="displayCheckTitle">
+  <div class="dialog-card">
+    <div class="dialog-head"><h2 id="displayCheckTitle">显示检查</h2><button type="button" id="displayCheckClose" aria-label="关闭显示检查">关闭</button></div>
+    <p style="margin:0">用于检查主屏幕模式底部留白。以下信息仅在本机显示。</p>
+    <pre id="displayCheckInfo" style="margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.8 monospace"></pre>
+    <button type="button" id="displayCheckRefresh" class="primary-btn">重新测量</button>
+  </div>
+</dialog>
+<script>
+(() => {
+  const dialog = document.getElementById('displayCheckDialog')
+  const probe = document.createElement('div')
+  probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100dvh;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none'
+  document.body.append(probe)
+  const round = value => Math.round(value * 100) / 100
+  function measure() {
+    const root = document.documentElement
+    const standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches
+    const main = document.querySelector('main').getBoundingClientRect()
+    const frame = document.getElementById('readerFrame').getBoundingClientRect()
+    const screenWidth = screen.width, screenHeight = screen.height
+    const shortSide = Math.min(screenWidth, screenHeight), longSide = Math.max(screenWidth, screenHeight)
+    const fullHeight = Math.abs(innerWidth - shortSide) <= 4 ? longSide : Math.abs(innerWidth - longSide) <= 4 ? shortSide : 0
+    const safe = getComputedStyle(probe)
+    const lines = [
+      '版本：' + document.querySelector('meta[name="reader-version"]').content,
+      '打开方式：' + (standalone ? '主屏幕网页' : '浏览器标签页'),
+      '屏幕：' + screenWidth + ' × ' + screenHeight,
+      '窗口：' + innerWidth + ' × ' + innerHeight,
+      '可见区域高度：' + round(visualViewport?.height || innerHeight),
+      '页面高度：' + round(main.height),
+      '页面底边：' + round(main.bottom),
+      '动态视口高度：' + round(probe.getBoundingClientRect().height),
+      '安全区域：顶部 ' + safe.paddingTop + ' / 底部 ' + safe.paddingBottom,
+      '缩放：' + (visualViewport?.scale || 1),
+      '视口重算请求：' + (root.dataset.viewportRepair || '未触发'),
+      '与全屏高度差：' + (standalone && fullHeight ? round(fullHeight - innerHeight) : '不适用'),
+      '阅读区域底边：' + (frame.height ? round(frame.bottom) : '未打开图书')
+    ]
+    document.getElementById('displayCheckInfo').textContent = lines.join('\n')
+  }
+  const open = () => { measure(); dialog.showModal() }
+  document.getElementById('displayCheckButton').onclick = open
+  document.getElementById('readerDisplayCheckButton').onclick = open
+  document.getElementById('displayCheckClose').onclick = () => dialog.close()
+  document.getElementById('displayCheckRefresh').onclick = measure
+  window.addEventListener('resize', () => { if (dialog.open) measure() })
+})()
+</script>
 
     <!-- Image Viewer -->
     <div id="imageViewer" class="image-viewer hidden" aria-modal="true" role="dialog" aria-label="查看插图">
